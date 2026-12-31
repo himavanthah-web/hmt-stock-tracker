@@ -159,13 +159,13 @@
       "url": "https://www.hmtwatches.in/product-1171-hmt-kohinoor-quartz-b1-dark-blue-sunray"
     },
     "1177": {
-      "available": true,
+      "available": false,
       "name": "HMT WOMENS GANDABERUNDA JLSL 01 BLACK",
       "price": "2399",
       "url": "https://www.hmtwatches.in/product-1177-hmt-womens-gandaberunda-jlsl-01-black"
     },
     "1178": {
-      "available": true,
+      "available": false,
       "name": "HMT MENS GANDABERUNDA JGSL 01",
       "price": "2499",
       "url": "https://www.hmtwatches.in/product-1178-hmt-mens-gandaberunda-jgsl-01"
@@ -189,7 +189,7 @@
       "url": "https://www.hmtwatches.in/product-1182-hmt-vijay-lum-quartz-blue"
     },
     "1205": {
-      "available": true,
+      "available": false,
       "name": "HMT SANGAM MGSS 06 WHITE",
       "price": "3299",
       "url": "https://www.hmtwatches.in/product-1205-hmt-sangam-mgss-06-white"
@@ -237,7 +237,7 @@
       "url": "https://www.hmtwatches.in/product-1214-hmt-galaxy-vg3l22-white"
     },
     "1215": {
-      "available": true,
+      "available": false,
       "name": "HMT MENS GANDABERUNDA JGGL 01 LBS 1",
       "price": "2599",
       "url": "https://www.hmtwatches.in/product-1215-hmt-mens-gandaberunda-jggl-01-lbs-1"
@@ -375,7 +375,7 @@
       "url": "https://www.hmtwatches.in/product-1240-hmt-kannadiga-ladies-jlsl-01"
     },
     "1241": {
-      "available": true,
+      "available": false,
       "name": "HMT KANNADIGA LADIES JLSS 01",
       "price": "3499",
       "url": "https://www.hmtwatches.in/product-1241-hmt-kannadiga-ladies-jlss-01"
@@ -561,7 +561,7 @@
       "url": "https://www.hmtwatches.in/product-1273-hmt-kedar-premium-gp-black"
     },
     "1274": {
-      "available": true,
+      "available": false,
       "name": "HMT WOMENS GANDABERUNDA JLGL 01 LBS 3",
       "price": "2499",
       "url": "https://www.hmtwatches.in/product-1274-hmt-womens-gandaberunda-jlgl-01-lbs-3"
@@ -579,7 +579,7 @@
       "url": "https://www.hmtwatches.in/product-1276-hmt-kohinoor-quartz-b1-light-blue-sunray-black-strap"
     },
     "1277": {
-      "available": true,
+      "available": false,
       "name": "HMT INOX IXGL 11 WHITE BLACK STRAP",
       "price": "2899",
       "url": "https://www.hmtwatches.in/product-1277-hmt-inox-ixgl-11-white-black-strap"
@@ -621,13 +621,13 @@
       "url": "https://www.hmtwatches.in/product-178-hmt-stellar-dasl-02-maroon"
     },
     "189": {
-      "available": true,
+      "available": false,
       "name": "HMT INOX IXGS 11 WHITE",
       "price": "2899",
       "url": "https://www.hmtwatches.in/product-189-hmt-inox-ixgs-11-white"
     },
     "194": {
-      "available": true,
+      "available": false,
       "name": "HMT STELLAR DASL 01 WHITE",
       "price": "10999",
       "url": "https://www.hmtwatches.in/product-194-hmt-stellar-dasl-01-white"
