@@ -1,0 +1,39 @@
+name: Current HMT stock report
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hmt-stock-monitor
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Send one-time live stock report
+        run: |
+          python3 - <<'PY'
+          import html, json, os, sys, urllib.request
+          from tracker import fetch, now
+          products = [w for w in fetch().values() if w['available']]
+          heading = f'<b>HMT STOCK REPORT — {len(products)} WATCHES AVAILABLE</b>\nChecked: {now()}\n\n'
+          lines = [f'{i}. <b>{html.escape(w["name"])}</b> — ₹{html.escape(w["price"])}\n<a href="{html.escape(w["url"], quote=True)}">Buy now</a>\n' for i, w in enumerate(products, 1)]
+          batches = [lines[i:i+12] for i in range(0, len(lines), 12)] or [[]]
+          for i, batch in enumerate(batches, 1):
+              text = heading + (f'Part {i}/{len(batches)}\n\n' if len(batches)>1 else '') + '\n'.join(batch) + '\nAvailability may change. This is a one-time snapshot.'
+              data = json.dumps({'chat_id': os.environ['TELEGRAM_CHAT_ID'], 'text': text, 'parse_mode': 'HTML', 'link_preview_options': {'is_disabled': True}}).encode()
+              req = urllib.request.Request('https://api.telegram.org/bot'+os.environ['TELEGRAM_BOT_TOKEN']+'/sendMessage', data=data, headers={'Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as response: result = json.loads(response.read())
+                  if not result.get('ok'): raise RuntimeError('Telegram rejected report')
+              except Exception as e:
+                  sys.exit('Stock report sending failed: '+type(e).__name__)
+          print(f'Telegram accepted snapshot of {len(products)} available watches in {len(batches)} message(s).')
+          PY
