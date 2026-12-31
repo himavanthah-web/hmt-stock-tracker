@@ -1,0 +1,39 @@
+name: HMT stock monitoring
+on:
+  workflow_dispatch:
+    inputs:
+      test_message:
+        description: Send a one-time Telegram test message
+        type: boolean
+        default: false
+  schedule:
+    - cron: '2-57/5 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: hmt-stock-monitor
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GIT_PERSIST: '1'
+      ALERT_CHANNEL: telegram
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MAX_ALERTS_PER_RUN: '5'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Unit tests
+        run: python3 -m unittest -q
+      - name: Test Telegram delivery
+        if: ${{ inputs.test_message }}
+        run: python3 telegram_test.py
+      - name: Check HMT catalogue and notify
+        run: |
+          git config user.name 'HMT stock tracker'
+          git config user.email 'hmt-tracker@users.noreply.github.com'
+          python3 tracker.py
