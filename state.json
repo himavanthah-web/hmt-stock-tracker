@@ -1,6 +1,15 @@
 {
   "attempted": {},
-  "pending": {},
+  "pending": {
+    "523": {
+      "available": true,
+      "checked": "2027-01-01 22:34 IST",
+      "event": "Back in stock",
+      "name": "HMT STELLAR DASL 07 SILVER",
+      "price": "11299",
+      "url": "https://www.hmtwatches.in/product-523-hmt-stellar-dasl-07-silver"
+    }
+  },
   "products": {
     "1022": {
       "available": false,
@@ -765,7 +774,7 @@
       "url": "https://www.hmtwatches.in/product-522-hmt-stellar-dasl-07-green"
     },
     "523": {
-      "available": false,
+      "available": true,
       "name": "HMT STELLAR DASL 07 SILVER",
       "price": "11299",
       "url": "https://www.hmtwatches.in/product-523-hmt-stellar-dasl-07-silver"
@@ -903,7 +912,7 @@
       "url": "https://www.hmtwatches.in/product-807-hmt-nass-12-black"
     },
     "808": {
-      "available": true,
+      "available": false,
       "name": "HMT NASS 12 BLUE",
       "price": "9099",
       "url": "https://www.hmtwatches.in/product-808-hmt-nass-12-blue"
